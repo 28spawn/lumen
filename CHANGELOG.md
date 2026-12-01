@@ -2,6 +2,7 @@
 
 ## Website — December 2026
 
+- New showcase video covering the L17 screens and features.
 - **Preset backup and restore** in the browser, with the pedal on its normal screen. Save all your presets to a file; restore only the slots you choose, each checked after saving.
 - A preset backup is now **recommended before flashing**: the Install button asks if you haven't made one.
 - Presets in an older format are converted by the pedal to its current format when restored.
