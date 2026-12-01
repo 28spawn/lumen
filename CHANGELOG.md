@@ -18,6 +18,7 @@ From user feedback:
 - **Cleaner type names.** "4-12 COMPRESSOR" now reads COMPRESSOR, with a small 04 / 12 counter.
 - **All 64 preset slots are numbered**, including 51–64.
 - **VOL label** above the preset volume.
+- **Accent colour:** pick cyan, blue, violet, magenta, green, orange or white in Settings > ACCENT COLOR.
 - **Easier flashing.** The installer warns that the pedal screen turns black in update mode, shows one clear next step, and continues by itself when the browser already has USB permission.
 - **Upgrade in place.** Pedals on an earlier Lumen build can install L17 directly.
 

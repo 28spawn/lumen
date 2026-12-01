@@ -14,6 +14,7 @@ Custom firmware UI and browser WebUSB flasher for the **Livtra NanoCore** guitar
 - **Live preset browsing** — presets load as you turn the selector, looping 64 ↔ 1, with icons following each preset's blocks.
 - **Chain reordering** — grab and swap effect blocks directly on the pedal.
 - **Preset backup and restore** — save all presets to a file from the browser before flashing, and restore chosen slots (NAM captures and IRs not included).
+- **Accent colour** — Settings > Accent Color: cyan, blue, violet, magenta, green, orange or white.
 - **Quick actions** — hold the SELECTOR on a pedal (or in the editor) to switch it on/off; on BT to toggle Bluetooth.
 - **Save panel with cancel** — hold MASTER, pick a slot, push to save (overwriting asks first); MASTER push or hold cancels.
 - **Auto power-off** — OFF or 5/10/20/30/60 min without knobs or signal (input, output, USB audio), with a 30 s warning.
