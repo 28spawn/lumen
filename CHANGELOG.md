@@ -1,5 +1,9 @@
 # Lumen OS changelog
 
+## Website — December 2026
+
+- Preset backup and restore in the browser, recommended before flashing. Covers presets only (not NAM captures or cabinet IRs).
+
 ## L17 — December 2026
 
 From user feedback:

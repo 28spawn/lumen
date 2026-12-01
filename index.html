@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#f4f1e8">
   <meta name="description" content="Lumen OS is custom firmware for the Livtra NanoCore guitar pedal: a new on-device interface, full ToneCommand &amp; MIDI compatibility, and browser WebUSB backup &amp; flasher.">
   <title>Lumen OS · Custom firmware for the NanoCore</title>
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
   <header class="site-header wrap">
@@ -23,7 +23,7 @@
         <h1>A new face for<br>your NanoCore.</h1>
         <p class="hero-description">Lumen OS replaces the pedal's on-screen interface with a faster, clearer one: a pedal-board home screen, a block editor, chain reordering, quick actions, a save panel you can cancel, auto power-off, settings and a tuner, behind a new boot animation. Your sound engine, MIDI controls and ToneCommand stay fully compatible.</p>
         <div class="hero-tags"><span>Lumen OS L17</span><span>Stock 1.2 engine</span><span>ToneCommand &amp; MIDI compatible</span></div>
-        <div class="hero-actions"><a class="button button-primary" href="#install">Install Lumen OS ↓</a></div>
+        <div class="hero-actions"><a class="button button-primary" href="#presets">Back up presets, then install ↓</a></div>
       </div>
       <figure class="device">
         <img src="assets/device.png" alt="NanoCore pedal">
@@ -90,6 +90,26 @@
       </div>
     </section>
 
+    <section id="presets" class="presets card" aria-labelledby="presets-title">
+      <p class="eyebrow">STEP 0 · RECOMMENDED BEFORE FLASHING</p>
+      <h2 id="presets-title">Back up your presets.</h2>
+      <p>Flashing does not write to the preset storage, but keep your own copy anyway. With the pedal on its normal screen and connected over USB, save all your presets to a file on this computer. Reading does not change anything on the pedal.</p>
+      <div class="action-row">
+        <button id="presetBackup" class="button button-primary" type="button">Back up presets</button>
+        <button id="presetPick" class="button" type="button">Restore from a file…</button>
+        <a id="presetLink" class="text-button" download hidden>Download the backup again</a>
+      </div>
+      <input id="presetFile" type="file" accept=".json,application/json" hidden>
+      <div id="presetChoose" hidden>
+        <p><strong>Choose what to restore.</strong> Ticked slots are overwritten with the file's version; other slots are not touched. If you overwrite the preset in use, its sound changes right away, so turn your volume down.</p>
+        <div class="slot-tools"><button id="presetAll" class="text-button" type="button">All</button> · <button id="presetNone" class="text-button" type="button">None</button></div>
+        <div id="presetList" class="slot-list"></div>
+        <button id="presetRestore" class="button button-primary" type="button">Restore selected</button>
+      </div>
+      <p id="presetStatus" role="status" aria-live="polite"></p>
+      <p class="local-note">Close ToneCommand first. The backup covers presets only: NAM captures and cabinet IRs are not included, so keep your original files. The file never leaves your computer.</p>
+    </section>
+
     <section id="install" class="install-layout" aria-label="Install Lumen OS">
       <div class="installer card">
         <div class="card-heading">
@@ -101,6 +121,7 @@
           <input id="audioDisconnected" type="checkbox">
           <span>I have physically unplugged headphones and audio output cables from the NanoCore, and closed ToneCommand.<small>Entering update mode can produce a loud transient. Keep audio disconnected until the pedal finishes restarting.</small></span>
         </label>
+        <p class="heads-up"><strong>Recommended first:</strong> <a href="#presets">back up your presets</a>.</p>
         <p class="heads-up"><strong>The pedal screen goes black during installation.</strong> That is update mode, not a fault: do not press power or unplug USB. The first time, your browser asks for one more click so you can pick <em>Livtra Lupgrader</em>.</p>
         <ol id="steps" class="steps" aria-label="Installation stages">
           <li data-phase="connect"><span class="step-number">1</span>Connect</li>
@@ -148,6 +169,7 @@
     <nav aria-label="Footer"><a href="https://github.com/28spawn/lumen">Source ↗</a> · <a href="LICENSE">GPL-3.0 license</a> · <a href="LICENSE-MIT-WEBUSB.txt">WebUSB MIT notice</a></nav>
     <small>Independent interoperability project. Not affiliated with Livtra or NanoCore. No vendor firmware, amp models or presets are distributed.</small>
   </footer>
-  <script type="module" src="app.js?v=12"></script>
+  <script type="module" src="app.js?v=13"></script>
+  <script type="module" src="presets-ui.js?v=1"></script>
 </body>
 </html>

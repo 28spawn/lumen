@@ -166,7 +166,13 @@ async function upload(device) {
   } finally { await transport.close(); }
 }
 
-$('primary').onclick = () => run(() => begin('install'));
+$('primary').onclick = () => {
+  if (!document.body.dataset.presetsSaved && !confirm('Recommended: back up your presets first (top of the page). Continue without a preset backup?')) {
+    $('presets').scrollIntoView({ behavior: 'smooth' });
+    return;
+  }
+  run(() => begin('install'));
+};
 $('restore').onclick = () => run(() => begin('restore'));
 $('recovery').onclick = () => run(() => begin('recover'));
 $('reconnect').onclick = () => run(async () => {
