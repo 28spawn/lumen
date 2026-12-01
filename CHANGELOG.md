@@ -1,0 +1,24 @@
+# Lumen OS changelog
+
+## L17 — December 2026
+
+From user feedback:
+
+- **Only the focused item is highlighted.** The preset name no longer stays lit while the cursor is on an effect block or inside the editor.
+- **Quieter quick actions.** Holding SELECTOR switches a block on or off without a pop-up; the pedal dims or lights up.
+- **Editor starts where you tune.** The cursor opens on the effect type (or the first parameter), not on the block name.
+- **Cleaner type names.** "4-12 COMPRESSOR" now reads COMPRESSOR, with a small 04 / 12 counter.
+- **All 64 preset slots are numbered**, including 51–64.
+- **VOL label** above the preset volume.
+- **Easier flashing.** The installer warns that the pedal screen turns black in update mode, shows one clear next step, and continues by itself when the browser already has USB permission.
+- **Upgrade in place.** Pedals on an earlier Lumen build can install L17 directly.
+
+Settings shows the build as **FIRMWARE 1.2 (L17)**.
+
+## L16 — November 2026
+
+- Hold SELECTOR for quick actions: block on/off, Bluetooth on/off.
+- Save panel on MASTER hold: choose a slot, confirm before replacing, cancel with MASTER.
+- Auto power-off (off or 5–60 minutes) with a 30-second warning.
+- Compact editor layout with six parameters per page.
+- Silent boot with audio fade-in; first public build with the version shown in Settings.

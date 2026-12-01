@@ -7,7 +7,7 @@ import { get, put, recoveryTarget } from './storage.js';
 
 const $ = id => document.getElementById(id);
 let mode = 'install', busy = false, critical = false, imported = null, backupURL;
-const patchPromise = fetch('./lumen-1.2.json?v=16d').then(r => {
+const patchPromise = fetch('./lumen-1.2.json?v=17r').then(r => {
   if (!r.ok) throw new Error('Could not load Lumen patch manifest; reload and try again.');
   return r.json();
 });
@@ -23,6 +23,7 @@ function updateControls() {
     $(id).disabled = busy || !supportsUSB || !$('audioDisconnected').checked;
   for (const id of ['importBackup', 'audioDisconnected'])
     $(id).disabled = busy;
+  $('primary').hidden = !$('reconnect').hidden;      // one next step at a time
 }
 function status(text, detail = '') {
   $('status').textContent = text;
@@ -35,7 +36,7 @@ function progress({ phase, completed, total }) {
   status({
     read: 'Reading your firmware',
     preflight: 'Checking the device again',
-    write: 'Uploading — keep USB connected',
+    write: 'Uploading — keep USB connected, do not press power',
     verify: 'Verifying every byte',
     complete: 'Verified. Your NanoCore is restarting.',
   }[phase] || phase);
@@ -84,7 +85,7 @@ async function begin(nextMode) {
   const devices = await navigator.usb.getDevices();
   const boot = devices.filter(d => d.vendorId === USB_FILTER.vendorId && d.productId === USB_FILTER.productId);
   if (boot.length === 1) return upload(boot[0]);
-  status('Connecting to NanoCore', 'Allow MIDI access, including system-exclusive messages.');
+  status('Switching your pedal to update mode', 'Allow MIDI access. The pedal screen will turn black: that is normal.');
   try {
     const midi = await navigator.requestMIDIAccess({ sysex: true });
     const ports = [...midi.outputs.values()].filter(p => /nanocore/i.test(p.name));
@@ -96,8 +97,18 @@ async function begin(nextMode) {
       await ports[0].close();
     }
   } catch (e) { if (e.message.includes('only one')) throw e; }
+  for (let i = 0; i < 12; i++) {          // a browser that already has permission continues by itself
+    const found = (await navigator.usb.getDevices())
+      .filter(d => d.vendorId === USB_FILTER.vendorId && d.productId === USB_FILTER.productId);
+    if (found.length === 1) return upload(found[0]);
+    await new Promise(r => setTimeout(r, 500));
+  }
+  askForDevice();
+}
+function askForDevice() {
   $('reconnect').hidden = false;
-  status('Connect the bootloader', 'Click Connect bootloader and choose Livtra Lupgrader. If it is missing, allow MIDI SysEx and try Install again.');
+  status('One more click. A black pedal screen is normal',
+    'The pedal is in update mode, not bricked: do not press power. Click "Continue: select NanoCore" and choose Livtra Lupgrader. If the screen is still lit or the device is missing, allow MIDI SysEx, reload and press Install again.');
 }
 async function upload(device) {
   requireAudioDisconnected();
@@ -160,7 +171,10 @@ $('restore').onclick = () => run(() => begin('restore'));
 $('recovery').onclick = () => run(() => begin('recover'));
 $('reconnect').onclick = () => run(async () => {
   requireAudioDisconnected();
-  await upload(await navigator.usb.requestDevice({ filters: [USB_FILTER] }));
+  let device;
+  try { device = await navigator.usb.requestDevice({ filters: [USB_FILTER] }); }
+  catch (e) { if (e.name === 'NotFoundError') return askForDevice(); throw e; }   // chooser closed
+  await upload(device);
 });
 $('importBackup').onclick = () => $('backupFile').click();
 $('backupFile').onchange = () => run(async () => {
