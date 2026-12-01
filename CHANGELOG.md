@@ -2,7 +2,10 @@
 
 ## Website — December 2026
 
-- Preset backup and restore in the browser, recommended before flashing. Covers presets only (not NAM captures or cabinet IRs).
+- **Preset backup and restore** in the browser, with the pedal on its normal screen. Save all your presets to a file; restore only the slots you choose, each checked after saving.
+- A preset backup is now **recommended before flashing**: the Install button asks if you haven't made one.
+- Presets in an older format are converted by the pedal to its current format when restored.
+- Not included: NAM captures and cabinet IRs, so keep your original files.
 
 ## L17 — December 2026
 
